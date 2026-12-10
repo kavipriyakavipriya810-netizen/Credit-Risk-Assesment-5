@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Credit-Score Risk Assessment Using a Classification Model</title>
+<meta name="claude:search" content="Project website for a machine-learning credit risk classifier that sorts loan applicants into Low, Medium or High risk. Includes results of five compared models, feature importance, and a live in-browser risk scorer. Student mini project using synthetic data.">
+<style>
+:root{--bg:#f6f2ea;--ink:#16243a;--mut:#5b6678;--card:#fffdf8;--line:#ddd5c4;--lo:#2e7d6b;--me:#d69a1e;--hi:#c0392b;--ac:#1f3a5f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1826;--ink:#ece7da;--mut:#9aa6b8;--card:#17233a;--line:#2b3b57;--ac:#9cc0ee}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5;display:flex;gap:18px;padding:12px 5vw;overflow-x:auto;font-size:14px;white-space:nowrap}
+nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--ink)}
+section{padding:56px 5vw;max-width:1040px;margin:auto}
+.hero{padding-top:72px}.kick{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--mut)}
+h1{font-size:clamp(32px,6vw,58px)}h1 em{color:var(--hi);font-style:normal}
+.lead{font-size:19px;color:var(--mut);max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:30px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.st b{font:700 30px Georgia,serif;display:block}.st span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}.card h3{font-size:19px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px}
+.steps li:before{content:counter(s);display:block;font:700 22px Georgia,serif;color:var(--hi)}
+.row{display:grid;grid-template-columns:150px 1fr 58px;gap:10px;align-items:center;margin:9px 0;font-size:14px;text-transform:capitalize}
+.row i{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--ac),var(--lo));width:var(--w)}.row b{text-align:right;font-variant-numeric:tabular-nums}
+.scorer{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}@media(max-width:760px){.scorer{grid-template-columns:1fr}.row{grid-template-columns:110px 1fr 54px}}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.fields label{font-size:13px;color:var(--mut);display:block}.fields label output{float:right;color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ac)}select{width:100%;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.res{position:sticky;top:70px;align-self:start;text-align:center}.verdict{font:700 44px Georgia,serif;margin:6px 0}
+.pb{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0;text-align:left}.pb span{width:60px}.pb div{flex:1;background:var(--line);border-radius:6px;height:14px;overflow:hidden}.pb i{display:block;height:100%;transition:width .3s}.pb b{width:46px;text-align:right}
+.cm{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:300px}.c{background:rgba(31,58,95,var(--a));color:#fff;text-align:center;padding:18px 0;border-radius:6px;font-weight:700;outline:1px solid var(--line)}
+.note{border-left:4px solid var(--me);background:var(--card);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:30px 5vw;text-align:center;color:var(--mut);font-size:14px}
+</style></head><body>
+<nav><a href="#top">Overview</a><a href="#how">Method</a><a href="#results">Results</a><a href="#try">Try it</a><a href="#limits">Limits</a></nav>
+<section class="hero" id="top"><div class="kick">AL23311 Artificial Intelligence &middot; Mini Project &middot; Rajalakshmi Institute of Technology</div>
+<h1>Developing <em>Credit-Score</em> Risk Assessment Using a Classification Model</h1>
+<p class="lead">A machine-learning model that reads an applicant&rsquo;s financial profile and sorts it into <b>Low</b>, <b>Medium</b> or <b>High</b> credit risk, with a probability for each class, so a lender can decide faster and more consistently.</p>
+<div class="stats"><div class="st"><b>78.5%</b><span>test accuracy</span></div><div class="st"><b>0.789</b><span>macro F1 score</span></div><div class="st"><b>0.932</b><span>ROC-AUC (one-vs-rest)</span></div><div class="st"><b>10,000</b><span>synthetic applicants</span></div></div></section>
+<section id="how"><h2>How it works</h2>
+<ol class="steps"><li>Applicant data: income, loan, history, utilisation, late payments</li><li>Clean: fill gaps with the median</li><li>Scale numbers, one-hot encode categories</li><li>Stratified 80/20 train&ndash;test split</li><li>Compare 5 classifiers with 5-fold cross-validation</li><li>Tune the best, test on unseen applicants</li></ol>
+<div class="grid" style="margin-top:22px"><div class="card"><h3>The problem</h3>Manual credit checks are slow and inconsistent, and a wrong approval is costly. Lenders need a fast, repeatable risk class they can explain.</div>
+<div class="card"><h3>The classes</h3>Derived from a 300&ndash;850 credit score: <b style="color:var(--lo)">Low</b> &ge; 720, <b style="color:var(--me)">Medium</b> 640&ndash;719, <b style="color:var(--hi)">High</b> &lt; 640. The score itself is never given to the model.</div>
+<div class="card"><h3>The data</h3>14 features (12 numeric, 2 categorical) for 10,000 generated applicants, with about 2&ndash;3% missing values in three columns, imitating real application forms.</div></div></section>
+<section id="results"><h2>Results</h2><p style="color:var(--mut)">Test-set accuracy on 2,000 applicants the models never saw. Always guessing the most common class scores 36.8%.</p>
+<div class="grid"><div class="card"><h3>Model comparison</h3><div class="row"><span>Logistic Regression</span><i style="--w:78.5%"></i><b>78.5%</b></div><div class="row"><span>Gradient Boosting</span><i style="--w:75.5%"></i><b>75.5%</b></div><div class="row"><span>Random Forest</span><i style="--w:73.7%"></i><b>73.7%</b></div><div class="row"><span>K-Nearest Neighbours</span><i style="--w:70.5%"></i><b>70.5%</b></div><div class="row"><span>Decision Tree</span><i style="--w:64.1%"></i><b>64.1%</b></div></div><div class="card"><h3>What drives risk</h3><div style="font-size:13px;color:var(--mut)">Drop in F1 when a feature is shuffled</div><div class="row"><span>credit utilization</span><i style="--w:100%"></i><b>0.164</b></div><div class="row"><span>annual income</span><i style="--w:91%"></i><b>0.149</b></div><div class="row"><span>credit history years</span><i style="--w:90%"></i><b>0.147</b></div><div class="row"><span>late payments 12m</span><i style="--w:77%"></i><b>0.126</b></div><div class="row"><span>employment years</span><i style="--w:55%"></i><b>0.090</b></div><div class="row"><span>debt to income</span><i style="--w:47%"></i><b>0.076</b></div><div class="row"><span>loan amount</span><i style="--w:30%"></i><b>0.049</b></div><div class="row"><span>prior default</span><i style="--w:23%"></i><b>0.038</b></div></div>
+<div class="card"><h3>Confusion matrix</h3><div style="font-size:13px;color:var(--mut)">Rows actual, columns predicted: Low, Medium, High</div><div class="cm" style="margin-top:10px"><div class="c" style="--a:1.00">607</div><div class="c" style="--a:0.21">126</div><div class="c" style="--a:0.00">2</div><div class="c" style="--a:0.18">110</div><div class="c" style="--a:0.88">533</div><div class="c" style="--a:0.12">73</div><div class="c" style="--a:0.00">1</div><div class="c" style="--a:0.19">117</div><div class="c" style="--a:0.71">431</div></div><p style="font-size:14px">99% of mistakes land in a neighbouring class; only one High-risk applicant was labelled Low.</p></div></div></section>
+<section id="try"><h2>Try the model</h2><p style="color:var(--mut)">This runs the trained Logistic Regression right in your browser. Move the sliders and watch the risk change.</p>
+<div class="scorer"><div class="card"><div class="fields" id="f"></div></div>
+<div class="card res"><div class="kick">Predicted risk</div><div class="verdict" id="v">-</div><div id="pbs"></div><p class="note" style="margin-top:14px;text-align:left">Demo only, trained on synthetic data. Not for real lending decisions.</p></div></div></section>
+<section id="limits"><h2>Limits</h2><div class="note">All data here is <b>synthetic</b>, generated by known rules, so the accuracy shows the method works, not how it would perform on real borrowers. Fairness, calibration and time-based validation were not tested. Real use would need real repayment data, a bias review and human oversight.</div></section>
+<footer>Kavipriya K &middot; Reg. No. 2117250020195 &middot; Faculty in-charge: Shri Janani<br>Department of Computer Science and Engineering, Rajalakshmi Institute of Technology</footer>
+<script>
+const M={"med":[38.0,424000.0,4.5,424000.0,36.0,10.6,4.0,38.2,30.4,1.0,1.0,0.0],"mean":[38.156,492449.875,5.2919,543735.375,38.4525,11.8094,4.7693,39.7261,31.9643,1.2052,1.208,0.0581],"sd":[10.4672,296999.3043,3.8805,451372.4561,15.0089,8.0103,2.2794,20.1425,14.2904,1.2004,1.0942,0.234],"coef":[[-0.024,1.9281,1.1776,-1.1333,-0.0252,1.6772,-0.0103,-1.7522,-1.1351,-1.4707,-0.4161,-0.7491,-0.1731,0.3505,-0.2284,-0.4548,0.0339,0.0429,0.0658,0.0577,0.2035],[-0.0369,0.136,0.0271,-0.0502,0.0224,0.0184,0.0011,-0.0196,-0.0002,0.0501,0.0103,0.0078,0.3116,0.2895,0.283,0.1316,0.1952,0.1586,0.1472,0.1194,0.1321],[0.0609,-2.0641,-1.2048,1.1835,0.0028,-1.6956,0.0092,1.7719,1.1353,1.4206,0.4058,0.7413,-0.1385,-0.6401,-0.0546,0.3232,-0.2291,-0.2015,-0.213,-0.1771,-0.3356]],"b":[-0.0539,0.9174,-0.8635]};
+const N=[["age","Age",21,70,1,38],["annual_income","Annual income (INR)",120000,3000000,10000,420000],["employment_years","Employment (yrs)",0,30,.5,4.5],["loan_amount","Loan amount (INR)",20000,3000000,10000,420000],["loan_term_months","Loan term (months)",12,60,12,36],["credit_history_years","Credit history (yrs)",.5,40,.5,10.5],["num_credit_accounts","Credit accounts",1,15,1,4],["credit_utilization","Utilization (%)",0,100,1,38],["debt_to_income","Debt-to-income (%)",0,100,1,30],["late_payments_12m","Late payments (12m)",0,8,1,1],["inquiries_6m","Enquiries (6m)",0,8,1,1],["prior_default","Prior default (0/1)",0,1,1,0]];
+const H=["Mortgage","Own","Rent"],L=["Business","Education","Home","Medical","Personal","Vehicle"],C=["Low","Medium","High"],K=["#2e7d6b","#d69a1e","#c0392b"];
+const f=document.getElementById("f");
+f.innerHTML=N.map((n,i)=>`<label>${n[1]}<output id="o${i}"></output><input type="range" id="r${i}" min="${n[2]}" max="${n[3]}" step="${n[4]}" value="${n[5]}"></label>`).join("")+
+`<label>Home ownership<select id="h">${H.map(x=>`<option${x=="Rent"?" selected":""}>${x}</option>`).join("")}</select></label><label>Loan purpose<select id="p">${L.map(x=>`<option${x=="Personal"?" selected":""}>${x}</option>`).join("")}</select></label>`;
+function run(){const x=N.map((n,i)=>{const v=+document.getElementById("r"+i).value;document.getElementById("o"+i).textContent=v.toLocaleString("en-IN");return(v-M.mean[i])/M.sd[i]});
+H.forEach(c=>x.push(h.value==c?1:0));L.forEach(c=>x.push(p.value==c?1:0));
+const z=M.coef.map((w,k)=>w.reduce((s,wi,i)=>s+wi*x[i],M.b[k])),mx=Math.max(...z),e=z.map(v=>Math.exp(v-mx)),t=e.reduce((a,b)=>a+b),pr=e.map(v=>v/t),b=pr.indexOf(Math.max(...pr));
+v.textContent=C[b];v.style.color=K[b];pbs.innerHTML=C.map((c,i)=>`<div class="pb"><span>${c}</span><div><i style="width:${pr[i]*100}%;background:${K[i]}"></i></div><b>${(pr[i]*100).toFixed(1)}%</b></div>`).join("")}
+f.addEventListener("input",run);run();
+</script></body></html>
